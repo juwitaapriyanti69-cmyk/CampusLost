@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Masuk | CampusLost{% endblock %}{% block content %}
+<section class="login-layout"><div class="login-hero"><span class="eyebrow">Lost &amp; Found Kampus</span><h1>Barang hilang?<br>Temukan kembali.</h1><p>Laporkan barang yang hilang atau temuan di lingkungan kampus dalam satu tempat.</p><div class="hero-visual"><span>⌕</span><div><strong>Temukan.</strong><br>Laporkan. Kembalikan.</div></div></div>
+<div class="panel login-panel"><h2>Selamat datang</h2><p class="muted">Masuk menggunakan akun CampusLost.</p><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Username<input name="username" placeholder="Username" autocomplete="username" maxlength="100" required></label><label>Password<input name="password" type="password" placeholder="Password" autocomplete="current-password" required></label><button>Masuk ke aplikasi</button></form></div></section>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusLost</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#142540}header{background:#1e3a8a;color:white;padding:25px;text-align:center}main{max-width:1100px;margin:25px auto;padding:0 20px}section{background:white;padding:25px;margin-bottom:20px;border-radius:12px;box-shadow:0 4px 10px #00000010}h2{color:#1e3a8a}label{display:block;font-weight:bold;margin-top:10px}input,select,textarea{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:6px;font:inherit}button,.edit{border:0;border-radius:6px;padding:10px 15px;background:#2563eb;color:white;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}.edit{background:#9a6700}.hapus{background:#dc2626}table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}th{background:#1e3a8a;color:white}.aksi form{display:inline-block;margin-top:5px}.table-wrap{overflow-x:auto}
+</style></head><body><header><h1>CampusLost</h1><p>Sistem Informasi Barang Hilang dan Temuan Kampus</p></header>
+<main><section><h2>Tambah Laporan Barang</h2><form action="{{ url_for('tambah') }}" method="post">
+<label>Nama Barang<input name="nama" required></label>
+<label>Jenis Laporan<select name="jenis"><option value="Hilang">Barang Hilang</option><option value="Temuan">Barang Temuan</option></select></label>
+<label>Lokasi<input name="lokasi" required></label>
+<label>Deskripsi<textarea name="deskripsi" required></textarea></label><button type="submit">Simpan Laporan</button></form></section>
+<section><h2>Daftar Laporan Barang</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama Barang</th><th>Jenis</th><th>Lokasi</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+<tbody>{% for b in barang %}<tr><td>{{ b.id }}</td><td>{{ b.nama }}</td><td>{{ b.jenis }}</td><td>{{ b.lokasi }}</td><td>{{ b.deskripsi }}</td><td class="aksi"><a class="edit" href="{{ url_for('edit', id=b.id) }}">Edit</a>
+<form action="{{ url_for('hapus', id=b.id) }}" method="post" onsubmit="return confirm('Hapus laporan ini?')"><button class="hapus" type="submit">Hapus</button></form></td></tr>{% else %}<tr><td colspan="6">Belum ada laporan barang.</td></tr>{% endfor %}</tbody></table></div></section></main></body></html>

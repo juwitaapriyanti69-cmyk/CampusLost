@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}CampusLost{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="nav"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">⌕</span> CampusLost<span class="brand-dot">.</span></a>
+{% if g.user %}<nav><a href="{{ url_for('dashboard') }}">Beranda</a><a href="{{ url_for('create_report') }}">Buat laporan</a>{% if g.user.role == 'admin' %}<a href="{{ url_for('admin') }}">Kelola laporan</a>{% endif %}</nav><div class="account"><span class="role">{{ g.user.role|upper }}</span><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="secondary">Keluar</button></form></div>{% endif %}</header>
+<main class="container">{% for category,message in get_flashed_messages(with_categories=true) %}<div role="alert" class="alert {{category}}">{{message}}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>CampusLost · Sistem informasi barang hilang dan temuan kampus</footer></body></html>

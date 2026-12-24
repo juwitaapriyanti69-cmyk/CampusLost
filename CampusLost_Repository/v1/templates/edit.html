@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit Laporan - CampusLost</title>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;color:#142540}main{max-width:600px;margin:50px auto;background:white;padding:28px;border-radius:12px}h1{color:#1e3a8a}label{display:block;font-weight:bold}input,select,textarea{display:block;width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:6px;font:inherit}button{background:#2563eb;color:white;padding:12px;border:none;border-radius:6px;cursor:pointer;font:inherit}a{margin-left:12px;color:#1e3a8a}</style></head>
+<body><main><h1>Edit Laporan Barang</h1><form action="{{ url_for('edit', id=barang.id) }}" method="post">
+<label>Nama Barang<input name="nama" value="{{ barang.nama }}" required></label>
+<label>Jenis Laporan<select name="jenis"><option value="Hilang" {% if barang.jenis == 'Hilang' %}selected{% endif %}>Barang Hilang</option><option value="Temuan" {% if barang.jenis == 'Temuan' %}selected{% endif %}>Barang Temuan</option></select></label>
+<label>Lokasi<input name="lokasi" value="{{ barang.lokasi }}" required></label>
+<label>Deskripsi<textarea name="deskripsi" required>{{ barang.deskripsi }}</textarea></label><button type="submit">Simpan Perubahan</button><a href="{{ url_for('index') }}">Batal</a></form></main></body></html>
